@@ -1,6 +1,8 @@
 package commands;
 
 import managers.CommandManager;
+import managers.IOManager;
+
 import java.util.Map;
 
 /**
@@ -11,24 +13,26 @@ import java.util.Map;
 public class Help extends AbstractCommand{
 
     private final CommandManager commandManager;
+    private final IOManager ioManager;
 
-    public Help(CommandManager commandManager){
+    public Help(CommandManager commandManager, IOManager ioManager){
         super("help","вывести справку по доступным командам");
         this.commandManager = commandManager;
+        this.ioManager = ioManager;
     }
 
     @Override
     public void execute(String[] args) {
         if(args.length != 0){
-            System.out.println("help не принимает аргументов!");
+            ioManager.println("help не принимает аргументов!");
         }
-        System.out.println("Список доступных команд:");
+        ioManager.println("Список доступных команд:");
 
         for(Map.Entry<String, Command> entry : commandManager.getCommands().entrySet()){
             String name = entry.getKey();
             Command command = entry.getValue();
 
-            System.out.println("-" + name + " : " + command.getDescription());
+            ioManager.println("-" + name + " : " + command.getDescription());
 
         }
     }

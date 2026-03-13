@@ -1,9 +1,13 @@
 package commands;
 
-import creators.HumanBeingCreator;
+import dto.CollectionResponse;
+import dto.HumanBeingRequest;
 import exceptions.MustBeNotEmptyException;
 import managers.CollectionManager;
-import managers.InputManager;
+import managers.IOManager;
+import models.HumanBeing;
+
+import java.util.Iterator;
 
 /**
  * Команда 'remove_lower' удаляет все элементы коллекции, не превыщающие заданное значение поля impactSpeed
@@ -12,27 +16,28 @@ import managers.InputManager;
 public class RemoveLower extends AbstractCommand{
 
     private final CollectionManager collectionManager;
-    public RemoveLower(CollectionManager collectionManager){
+    private final IOManager ioManager;
+
+    public RemoveLower(CollectionManager collectionManager, IOManager ioManager){
         super("remove_lower {element}","удалить из коллекции все элементы, меньшие, чем заданный");
         this.collectionManager = collectionManager;
+        this.ioManager = ioManager;
     }
 
     @Override
-    public void execute(String[] args) throws MustBeNotEmptyException {
+    public void execute(String[] args) {
         if(args.length == 0){
-            throw new MustBeNotEmptyException("не может быть null");
+            ioManager.println("не может быть пустым");
         }
         double impactSpeed;
         try {
             impactSpeed = Double.parseDouble(args[0]);
         } catch (NumberFormatException e) {
-            System.out.println("Некорректное значение impactSpeed");
+            ioManager.println("Некорректное значение impactSpeed");
             return;
         }
-
-        int removed = collectionManager.removeLower(impactSpeed);
-        System.out.println("Удалено объектов: " + removed);
-
+        CollectionResponse response = collectionManager.removeLower(impactSpeed);
+        ioManager.println(response.getMessage());
     }
 }
 

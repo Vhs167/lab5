@@ -1,7 +1,8 @@
-import exceptions.EnvironmentVariableNotSetException;
+import Utils.CsvLoader;
+import Utils.CsvSaver;
 import managers.CollectionManager;
 import managers.CommandManager;
-import managers.InputManager;
+import managers.IOManager;
 
 /**
  * Главный класс приложения.
@@ -10,24 +11,22 @@ import managers.InputManager;
 
 class Main{
     public static void main(String[] args){
-        String fileName = System.getenv("COLLECTION_FILE");
 
-        if (fileName == null || fileName.isEmpty()) {
-            throw new EnvironmentVariableNotSetException("Не задана переменная окружения");
-        }
 
         CollectionManager collectionManager = new CollectionManager();
-        collectionManager.loadFromFile(fileName);
+        IOManager ioManager = new IOManager();
+        CsvSaver csvSaver = new CsvSaver(collectionManager, ioManager);
+        CommandManager commandManager = new CommandManager(collectionManager, ioManager, csvSaver);
+        CsvLoader csvLoader = new CsvLoader(collectionManager, ioManager);
 
-        InputManager inputManager = new InputManager();
-        CommandManager commandManager = new CommandManager(collectionManager, inputManager);
+        csvLoader.loadFromFile();
 
         while (commandManager.isRunning()){
-            if(!inputManager.isScriptMode()){
+            if(!ioManager.isScriptMode()){
                 System.out.print("> ");
             }
 
-            String line = inputManager.readLine();
+            String line = ioManager.readLine();
             if(line == null) break;
 
             commandManager.executeCommand(line);

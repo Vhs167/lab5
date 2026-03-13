@@ -1,6 +1,7 @@
 package commands;
 
-import managers.CollectionManager;
+import Utils.CsvSaver;
+import managers.IOManager;
 
 /**
  * Команда 'save' сохраняет коллекцию в файл формата csv
@@ -8,23 +9,25 @@ import managers.CollectionManager;
 
 public class Save extends AbstractCommand{
 
-    private final CollectionManager collectionManager;
+    private final IOManager ioManager;
+    private final CsvSaver csvSaver;
 
-    public Save(CollectionManager collectionManager){
+    public Save(CsvSaver csvSaver,IOManager ioManager){
         super("save","сохранить коллекцию в файл");
-        this.collectionManager = collectionManager;
+        this.ioManager = ioManager;
+        this.csvSaver = csvSaver;
     }
 
     @Override
     public void execute(String[] args) {
         if (args != null && args.length > 0) {
-            System.out.println("Команда save не принимает аргументы.");
+            ioManager.println("Команда save не принимает аргументы.");
         }
         String fileName = System.getenv("COLLECTION_FILE");
         if (fileName == null) {
-            System.out.println("Имя файла не задано в переменной окружения FILE");
+            ioManager.println("Имя файла не задано в переменной окружения FILE");
             return;
         }
-        collectionManager.save(fileName);
+        csvSaver.save(fileName);
     }
 }

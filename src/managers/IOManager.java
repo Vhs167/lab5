@@ -1,5 +1,6 @@
 package managers;
 
+import models.*;
 import java.io.FileNotFoundException;
 import java.util.HashSet;
 import java.util.Scanner;
@@ -9,18 +10,35 @@ import java.util.Set;
 /**
  * Класс управляющий вводом
  */
-public class InputManager {
+public class IOManager {
 
     private Scanner scanner = new Scanner(System.in);
     private boolean scriptMode = false;
     private final Set<String> executingScripts = new HashSet<>();
+
+    public IOManager(){}
+
+    public void print(String message){
+        System.out.print(message);
+    }
+
+    public void println(String message){
+        System.out.println(message);
+    }
+    public void println(Object obj){
+        System.out.println(obj);
+    }
+
+    public void printError(String message){
+        System.out.println(message);
+    }
 
     public String readLine() {
         if(!scanner.hasNextLine()){
             if(scriptMode){
                 scanner = new Scanner(System.in);
                 scriptMode = false;
-                System.out.println("Переход в интерактивный режим");
+                println("Переход в интерактивный режим");
             }
             else{
                 return null;
@@ -31,22 +49,23 @@ public class InputManager {
 
     /**
      * Метод для исполнения скрипта с командами
-     * @param fileName
      */
+    
     public void executeScript(String fileName){
 
         if(executingScripts.contains(fileName)){
-            System.out.println("Ошибка: рекурсивный вызов скрипта запрещён.");
+            println("Ошибка: рекурсивный вызов скрипта запрещён.");
             return;
         }
 
         try{
+            scanner.close();
             scanner = new Scanner(new File(fileName));
             scriptMode = true;
             executingScripts.add(fileName);
-            System.out.println("Выполнение скрипта: " + fileName);
+            println("Выполнение скрипта: " + fileName);
         } catch (FileNotFoundException e) {
-            System.out.println("Файл не найден " + fileName);
+            println("Файл не найден " + fileName);
         }
     }
 

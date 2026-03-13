@@ -2,6 +2,7 @@ package commands;
 
 
 import managers.CommandManager;
+import managers.IOManager;
 
 /**
  * Команда 'exit' завершает программу без сохранения коллекции в файл
@@ -10,19 +11,21 @@ import managers.CommandManager;
 public class Exit extends AbstractCommand{
 
     private final CommandManager commandManager;
+    private final IOManager ioManager;
 
-    public Exit(CommandManager commandManager){
+    public Exit(CommandManager commandManager, IOManager ioManager){
         super("exit","завершить программу (без сохранения в файл)");
         this.commandManager = commandManager;
+        this.ioManager = ioManager;
     }
 
     @Override
     public void execute(String[] args) {
         if(args.length != 0){
-            System.out.println("exit не принимает аргументов");
+            ioManager.println("exit не принимает аргументов");
             return;
         }
-        System.out.println("Завершение программы");
+        ioManager.println("Завершение программы");
         commandManager.stop();
     }
 }

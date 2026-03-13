@@ -1,10 +1,8 @@
 package commands;
 
-import creators.HumanBeingCreator;
-import exceptions.MustBeNotEmptyException;
+
 import managers.CollectionManager;
-import managers.InputManager;
-import models.HumanBeing;
+import managers.IOManager;
 
 /**
  * Команда 'remove_greater' удаляет все элементы коллекции, превыщающие заданное значение поля impactSpeed
@@ -13,27 +11,29 @@ import models.HumanBeing;
 public class RemoveGreater extends AbstractCommand{
 
     private final CollectionManager collectionManager;
+    private final IOManager ioManager;
 
-    public RemoveGreater(CollectionManager collectionManager){
+    public RemoveGreater(CollectionManager collectionManager, IOManager ioManager){
         super("remove_greater {element}","удалить из коллекции все элементы, превышающие заданный");
         this.collectionManager = collectionManager;
+        this.ioManager = ioManager;
     }
 
     @Override
-    public void execute(String[] args) throws Exception {
+    public void execute(String[] args)  {
 
         if(args.length == 0){
-            throw new MustBeNotEmptyException("не может быть пустой");
+            ioManager.println("не может быть пустой");
         }
         double impactSpeed;
         try{
             impactSpeed = Double.parseDouble(args[0]);
         }catch(NumberFormatException e){
-            System.out.println("Некорректное значение impactSpeed");
+            ioManager.println("Некорректное значение impactSpeed");
             return;
         }
-        int removed = collectionManager.removeGreater(impactSpeed);
-        System.out.println("Удалено объектов: " + removed);
+
+        ioManager.println("Удалено объектов: " + collectionManager.removeGreater(impactSpeed));
 
     }
 }

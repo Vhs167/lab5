@@ -174,17 +174,17 @@ public class HumanBeing implements Comparable<HumanBeing> {
     @Override
     public String toString(){
         String info = "";
-        info += "id: " + id;
-        info += " добавлен " + DateUtils.getDate();
-        info += " имя: " + name;
-        info += " координаты: " + coordinates;
-        info += " настоящий герой: " + realHero;
-        info += " есть зубная щетка: " + hasToothpick;
-        info += " сила удара: " + impactSpeed;
-        info += " название песни: " + soundtrackName;
-        info += " минуты ожидания: " + minutesOfWaiting;
-        info += " настроение: " + mood;
-        info += " машина: " + car;
+        info += "id: " + id + " {";
+        info += "\n добавлен " + DateUtils.getDate();
+        info += "\n имя: " + name;
+        info += "\n координаты: " + coordinates;
+        info += "\n настоящий герой: " + realHero;
+        info += "\n есть зубная щетка: " + hasToothpick;
+        info += "\n сила удара: " + impactSpeed;
+        info += "\n название песни: " + soundtrackName;
+        info += "\n минуты ожидания: " + minutesOfWaiting;
+        info += "\n настроение: " + mood;
+        info += "\n машина: " + car +"\n}";
         return info;
     }
 }

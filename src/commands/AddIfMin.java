@@ -1,9 +1,12 @@
 package commands;
 
-import creators.HumanBeingCreator;
-import exceptions.MustBeNotEmptyException;
+import creators.HumanBeingInputReader;
+import dto.CollectionResponse;
+import dto.HumanBeingRequest;
+import exceptions.InvalidFieldException;
+import factory.HumanBeingFactory;
 import managers.CollectionManager;
-import managers.InputManager;
+import managers.IOManager;
 import models.HumanBeing;
 
 /**
@@ -15,27 +18,37 @@ import models.HumanBeing;
 public class AddIfMin extends AbstractCommand{
 
     private final CollectionManager collectionManager;
-    private final HumanBeingCreator creator;
+    private final HumanBeingInputReader reader;
+    private final IOManager ioManager;
 
-    public AddIfMin(CollectionManager collectionManager, InputManager inputManager) {
+    public AddIfMin(CollectionManager collectionManager, IOManager ioManager) {
         super("add_if_min {element}", "добавить новый элемент в коллекцию, если его значение меньше, чем у наименьшего элемента этой коллекции");
         this.collectionManager = collectionManager;
-        this.creator = new HumanBeingCreator(inputManager);
+        this.ioManager = ioManager;
+        this.reader = new HumanBeingInputReader(ioManager);
     }
 
     @Override
-    public void execute(String[] args) throws Exception{
-        HumanBeing human = creator.create();
-        if(human == null){
-            throw new MustBeNotEmptyException("не может быть null");
+    public void execute(String[] args) {
+        if (args.length > 0) {
+            throw new IllegalArgumentException("Команда не принимает аргументы");
         }
+        try {
+            HumanBeingRequest request = reader.read();
+            HumanBeing human = HumanBeingFactory.create(request);
 
-        boolean added = collectionManager.addIfMin(human);
-        if(added){
-            System.out.println("Новый элемент успешно добавлен");
-        }
-        else{
-            System.out.println("Элемент не добавлен, impactSpeed не минимален");
+
+            HumanBeing minHuman = collectionManager.getMinImpactSpeed();
+
+            if (minHuman == null || human.getImpactSpeed() < minHuman.getImpactSpeed()) {
+                CollectionResponse response = collectionManager.add(human);
+                ioManager.println(response.getMessage());
+            } else {
+                ioManager.println("Элемент не добавлен, impactSpeed не минимален");
+
+            }
+        }catch (InvalidFieldException e){
+            System.out.println(e.getMessage());
         }
     }
 }

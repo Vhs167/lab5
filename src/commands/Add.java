@@ -1,9 +1,12 @@
 package commands;
 
+import creators.HumanBeingInputReader;
+import dto.CollectionResponse;
+import dto.HumanBeingRequest;
+import factory.HumanBeingFactory;
 import managers.CollectionManager;
-import managers.InputManager;
+import managers.IOManager;
 import models.HumanBeing;
-import creators.HumanBeingCreator;
 
 /**
  * Команда "add". Добавляет новый элемент в коллекцию.
@@ -11,27 +14,32 @@ import creators.HumanBeingCreator;
 
 public class Add extends AbstractCommand {
     private final CollectionManager collectionManager;
-    private final HumanBeingCreator creator;
+    private final IOManager ioManager;
+    private final HumanBeingInputReader reader;
 
-    public Add(CollectionManager collectionManager, InputManager inputManager) {
+
+    public Add(CollectionManager collectionManager, IOManager ioManager) {
         super("add", "добавить новый элемент в коллекцию");
         this.collectionManager = collectionManager;
-        this.creator = new HumanBeingCreator(inputManager);
+        this.ioManager = ioManager;
+        reader = new HumanBeingInputReader(ioManager);
     }
 
 
     @Override
     public void execute(String[] args)  {
         if(args.length != 0){
-            System.out.println("Команда 'add' не принимает аргументов в строке");
+            ioManager.println("Команда 'add' не принимает аргументов в строке");
+            return;
         }
-        try {
-            HumanBeing human = creator.create();
-            collectionManager.add(human);
-            System.out.println("Элемент успешно добавлен: " + human);
+            try {
+                HumanBeingRequest request = reader.read();
+                HumanBeing human = HumanBeingFactory.create(request);
+                CollectionResponse response = collectionManager.add(human);
+                ioManager.println(response.getMessage());
 
-        } catch (Exception e) {
-            System.out.println("Ошибка при добавлении элемента: " + e.getMessage());
-        }
+            } catch (Exception e) {
+                ioManager.printError("Ошибка при добавлении элемента: " + e.getMessage());
+            }
     }
 }

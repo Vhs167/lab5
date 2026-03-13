@@ -1,6 +1,8 @@
 package commands;
 
+import dto.CollectionResponse;
 import managers.CollectionManager;
+import managers.IOManager;
 
 /**
  * Команда 'clear' очищает все элементы коллекции
@@ -9,21 +11,25 @@ import managers.CollectionManager;
 public class Clear extends AbstractCommand {
 
     private final CollectionManager collectionManager;
+    private final IOManager ioManager;
 
-    public Clear(CollectionManager collectionManager){
+    public Clear(CollectionManager collectionManager, IOManager ioManager){
         super("clear","очистить коллекцию");
         this.collectionManager = collectionManager;
+        this.ioManager = ioManager;
     }
 
     @Override
     public void execute(String[] args) {
         if(args.length !=0){
-            System.out.println("команда clear не принимает аргументов!");
+            ioManager.println("команда clear не принимает аргументов!");
+            return;
         }
         if(collectionManager.isEmpty()){
-            System.out.println("Коллекия пуста!");
+            ioManager.println("Коллекия пуста!");
         }
-        System.out.println("Коллекция очищена");
-        collectionManager.clear();
+        CollectionResponse response = collectionManager.clear();
+        ioManager.println(response.getMessage());
+
     }
 }

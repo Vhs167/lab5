@@ -1,37 +1,37 @@
 package creators;
 
 import exceptions.InvalidFieldException;
-import managers.InputManager;
+import managers.IOManager;
 import models.Coordinates;
 
 /**
  * Класс для создания объекта типа Coordinate
  */
 
-public class CoordinatesCreator {
+public class CoordinatesInputReader {
 
-    private final InputManager inputManager;
+    private final IOManager ioManager;
 
-    public CoordinatesCreator(InputManager inputManager){
-        this.inputManager = inputManager;
+    public CoordinatesInputReader(IOManager ioManager){
+        this.ioManager = ioManager;
     }
 
-    public Coordinates create() throws InvalidFieldException {
+    public Coordinates read() throws InvalidFieldException {
         while (true) {
             try {
-                System.out.print("Введите координату x (>-213): ");
-                String inputX = inputManager.readLine();
+                ioManager.print("Введите координату x (>-213): ");
+                String inputX = ioManager.readLine();
                 if(inputX == null){
                     throw new InvalidFieldException("Выход из цикла");
                 }
                 int x = Integer.parseInt(inputX);
                 if (x <= -213) {
-                    System.out.println("x должен быть больше -213. Попробуйте снова.");
+                    ioManager.print("x должен быть больше -213. Попробуйте снова.");
                     continue;
                 }
 
-                System.out.print("Введите координату y: ");
-                String inputY = inputManager.readLine();
+                ioManager.print("Введите координату y: ");
+                String inputY = ioManager.readLine();
                 if(inputY == null){
                     throw new InvalidFieldException("Выход из цикла");
                 }
@@ -39,7 +39,7 @@ public class CoordinatesCreator {
 
                 return new Coordinates(x, y);
             }catch(NumberFormatException e){
-                System.out.println("Координаты должны быть числами. Попробуйте снова: ");
+                ioManager.print("Координаты должны быть числами. Попробуйте снова: ");
             }
         }
     }

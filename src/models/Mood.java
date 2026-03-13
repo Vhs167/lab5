@@ -9,5 +9,5 @@ public enum Mood {
     LONGING,
     GLOOM,
     APATHY,
-    CALM;
+    CALM
 }

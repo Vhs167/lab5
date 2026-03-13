@@ -1,7 +1,7 @@
 package commands;
 
 
-import managers.InputManager;
+import managers.IOManager;
 
 /**
  * Команда 'execute_script' считывает и исполняет файл в формате csv
@@ -9,18 +9,18 @@ import managers.InputManager;
 
 public class ExecuteScript extends AbstractCommand{
 
-    private final InputManager inputManager;
+    private final IOManager ioManager;
 
-    public ExecuteScript(InputManager inputManager){
+    public ExecuteScript(IOManager ioManager){
         super("execute_script file_name","считать и исполнить скрипт из указанного файла. В скрипте содержатся команды в таком же виде, в котором их вводит пользователь в интерактивном режиме.");
-        this.inputManager = inputManager;
+        this.ioManager = ioManager;
     }
     @Override
     public void execute(String[] args) {
         if (args.length == 0) {
-            System.out.println("Необходимо указать имя файла.");
+            ioManager.println("Необходимо указать имя файла.");
             return;
         }
-        inputManager.executeScript(args[0]);
+        ioManager.executeScript(args[0]);
     }
 }
