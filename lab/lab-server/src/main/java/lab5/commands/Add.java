@@ -1,11 +1,9 @@
 package lab5.commands;
 
-import lab5.readers.HumanBeingInputReader;
+import lab5.common.dto.Request;
 import lab5.common.dto.CollectionResponse;
-import lab5.common.dto.HumanBeingRequest;
 import lab5.factory.HumanBeingFactory;
 import lab5.managers.CollectionManager;
-import lab5.managers.IOManager;
 import lab5.common.models.HumanBeing;
 
 /**
@@ -14,23 +12,20 @@ import lab5.common.models.HumanBeing;
 
 public class Add extends AbstractCommand {
     private final CollectionManager collectionManager;
-    private final HumanBeingInputReader reader;
 
 
-    public Add(CollectionManager collectionManager, IOManager ioManager) {
+    public Add(CollectionManager collectionManager) {
         super("add", "добавить новый элемент в коллекцию");
         this.collectionManager = collectionManager;
-        reader = new HumanBeingInputReader(ioManager);
     }
 
 
     @Override
-    public CollectionResponse execute(String[] args)   {
-        if(args.length != 0){
-            throw new IllegalArgumentException("Команда 'add' не принимает аргументов в строке");
+    public CollectionResponse execute(Request request)   {
+        if(request.getArgs().length != 0){
+            throw new IllegalArgumentException("Команда 'add' требует HumanBeingRequest");
         }
-        HumanBeingRequest request = reader.read();
-        HumanBeing human = HumanBeingFactory.create(request);
+        HumanBeing human = HumanBeingFactory.create(request.getHumanBeingRequest());
         return collectionManager.add(human);
     }
 }

@@ -25,8 +25,6 @@ public class HumanBeingInputReader {
 
     public HumanBeingRequest read() {
         HumanBeingRequest request = new HumanBeingRequest();
-        int attempts = 2;
-        while (attempts > 0) {
             try {
                 request.name = readName();
                 request.coordinates = coordinatesInputReader.read();
@@ -37,14 +35,11 @@ public class HumanBeingInputReader {
                 request.minutesOfWaiting = readMinutesOfWaiting();
                 request.mood = readMood();
                 request.car = carInputReader.read();
-                return request;
 
             } catch (InvalidFieldException e) {
-                ioManager.println("Ошибка при создании объекта: " + e.getMessage() + " Попробуйте снова. ");
-                attempts--;
+                ioManager.printError("Ошибка при создании объекта: " + e.getMessage());
             }
-        }
-        throw new InvalidFieldException("Превышено количество попыток ввода");
+        return request;
     }
 
     private String readName() throws InvalidFieldException {
@@ -59,7 +54,7 @@ public class HumanBeingInputReader {
             }
 
             if (input.trim().isEmpty()) {
-                ioManager.print("Имя не может быть пустым. Попробуйте снова. ");
+                ioManager.println("Имя не может быть пустым. Попробуйте снова. ");
                 attempts--;
                 continue;
             }

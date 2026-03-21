@@ -1,6 +1,7 @@
 package lab5.commands;
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.managers.CollectionManager;
 
 
@@ -19,12 +20,12 @@ public class FilterGreaterSoundtrack extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args) {
+    public CollectionResponse execute(Request request) {
 
-        if(args.length == 0){
+        if(request.getArgs().length == 0){
             throw new IllegalArgumentException("Необходимо указать soundTrackName");
         }
-        String soundtrack = args[0];
+        String soundtrack = request.getArgs()[0];
 
         return collectionManager.filterGreaterThanSoundtrack(soundtrack);
     }

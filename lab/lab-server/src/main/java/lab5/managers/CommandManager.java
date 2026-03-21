@@ -1,5 +1,6 @@
 package lab5.managers;
 
+import lab5.common.dto.Request;
 import lab5.utils.CsvSaver;
 import lab5.commands.*;
 import lab5.common.dto.CollectionResponse;
@@ -31,9 +32,9 @@ public class CommandManager {
         commands.put("exit", new Exit(this));
         commands.put("group_counting_by_real_hero", new GroupByRealHero(collectionManager));
         commands.put("count_by_impact_speed", new CountByImpactSpeed(collectionManager));
-        commands.put("add", new Add(collectionManager, ioManager));
-        commands.put("update", new UpdateById(collectionManager, ioManager));
-        commands.put("add_if_min", new AddIfMin(collectionManager, ioManager));
+        commands.put("add", new Add(collectionManager));
+        commands.put("update", new UpdateById(collectionManager));
+        commands.put("add_if_min", new AddIfMin(collectionManager));
         commands.put("remove_greater", new RemoveGreater(collectionManager));
         commands.put("remove_lower", new RemoveLower(collectionManager));
         commands.put("filter_greater_than_soundtrack_name", new FilterGreaterSoundtrack(collectionManager));
@@ -59,31 +60,28 @@ public class CommandManager {
     /**
      * Выполняет команду, введённую пользователем в виде строки
      */
-    public void executeCommand(String line) {
+    public void executeCommand(Request request) {
 
-        if (line == null || line.isEmpty()) return;
 
-        String[] parts = line.trim().split("\\s+");
 
-        String commandName = parts[0];
 
-        String[] args = new String[parts.length - 1];
-        System.arraycopy(parts, 1, args, 0, args.length);
-
-        Command command = commands.get(commandName);
+        Command command = commands.get(request.getCommandName());
 
         if (command == null) {
-            ioManager.println("Неизвестная команда: " + commandName);
+            ioManager.println("Неизвестная команда: " + request.getCommandName());
             return;
         }
         try {
-            CollectionResponse response = command.execute(args);
+            CollectionResponse response = command.execute(request);
+
             ioManager.println(response.getMessage());
+
             if(!response.getCollection().isEmpty()) {
                 for (HumanBeing h : response.getCollection()) {
                     ioManager.println(h);
                 }
             }
+
         } catch(Exception e){
             ioManager.printError(e.getMessage());
         }

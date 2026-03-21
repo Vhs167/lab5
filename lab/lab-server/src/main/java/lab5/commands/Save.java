@@ -1,5 +1,6 @@
 package lab5.commands;
 
+import lab5.common.dto.Request;
 import lab5.utils.CsvSaver;
 import lab5.common.dto.CollectionResponse;
 
@@ -18,8 +19,8 @@ public class Save extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args) {
-        if (args != null && args.length > 0) {
+    public CollectionResponse execute(Request request) {
+        if (request.getArgs() != null && request.getArgs().length > 0) {
             throw new IllegalArgumentException("Команда save не принимает аргументы.");
         }
         String fileName = System.getenv("COLLECTION_FILE");

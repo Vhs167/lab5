@@ -2,6 +2,7 @@ package lab5.commands;
 
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.managers.CollectionManager;
 
 
@@ -20,12 +21,12 @@ public class RemoveById extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args)  {
+    public CollectionResponse execute(Request request)  {
 
-        if(args.length != 1) {
+        if(request.getArgs().length != 1) {
             throw new IllegalArgumentException("Неверное количесто аргументов");
         }
-        long id = Long.parseLong(args[0]);
+        long id = Long.parseLong(request.getArgs()[0]);
 
         if (id <= 0) {
             throw new IllegalArgumentException("id должен быть больше 0");

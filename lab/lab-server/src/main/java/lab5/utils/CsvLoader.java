@@ -75,7 +75,7 @@ public class CsvLoader {
                             car
                     );
 
-                    collectionManager.add(human);
+                    collectionManager.addFromCsv(human);
 
                 } catch (Exception e) {
                     ioManager.println("Ошибка при чтении строки: " + line + " (" + e.getMessage() + ")");

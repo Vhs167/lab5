@@ -1,6 +1,7 @@
 package lab5.commands;
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.managers.CollectionManager;
 
 import java.util.Collections;
@@ -20,8 +21,8 @@ public class GroupByRealHero extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args) {
-        if(args.length != 0){
+    public CollectionResponse execute(Request request) {
+        if(request.getArgs().length != 0){
             throw new IllegalArgumentException("команда не принимает аргументов");
         }
         if(collectionManager.isEmpty()){

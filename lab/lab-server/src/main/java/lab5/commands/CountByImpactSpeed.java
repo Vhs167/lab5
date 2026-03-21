@@ -1,6 +1,7 @@
 package lab5.commands;
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.managers.CollectionManager;
 
 /**
@@ -17,11 +18,11 @@ public class CountByImpactSpeed extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args) {
-        if(args.length != 1){
+    public CollectionResponse execute(Request request) {
+        if(request.getArgs().length != 1){
             throw new IllegalArgumentException(getName() + " принимает один аргумент");
         }
-            double impactSpeed = Double.parseDouble(args[0]);
+            double impactSpeed = Double.parseDouble(request.getArgs()[0]);
             return collectionManager.countByImpactSpeed(impactSpeed);
     }
 }

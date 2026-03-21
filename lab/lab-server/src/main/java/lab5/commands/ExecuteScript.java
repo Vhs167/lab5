@@ -2,6 +2,7 @@ package lab5.commands;
 
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.common.exceptions.MustBeNotEmptyException;
 import lab5.managers.CommandManager;
 
@@ -20,11 +21,11 @@ public class ExecuteScript extends AbstractCommand{
         this.commandManager = commandManager;
     }
     @Override
-    public CollectionResponse execute(String[] args) {
-        if (args.length != 1) {
+    public CollectionResponse execute(Request request) {
+        if (request.getArgs().length != 1) {
             throw new MustBeNotEmptyException("Необходимо указать имя файла.");
         }
-        commandManager.executeScript(args[0]);
+        commandManager.executeScript(request.getArgs()[0]);
         return new CollectionResponse(Collections.emptyList(),"Скрипт запущен");
     }
 }

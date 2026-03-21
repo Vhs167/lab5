@@ -2,6 +2,7 @@ package lab5.commands;
 
 
 import lab5.common.dto.CollectionResponse;
+import lab5.common.dto.Request;
 import lab5.managers.CollectionManager;
 
 
@@ -19,12 +20,12 @@ public class RemoveGreater extends AbstractCommand{
     }
 
     @Override
-    public CollectionResponse execute(String[] args)  {
+    public CollectionResponse execute(Request request)  {
 
-        if(args.length == 0){
+        if(request.getArgs().length == 0){
             throw new IllegalArgumentException("не может быть пустой");
         }
-        double impactSpeed = Double.parseDouble(args[0]);
+        double impactSpeed = Double.parseDouble(request.getArgs()[0]);
 
         return  collectionManager.removeGreater(impactSpeed);
     }

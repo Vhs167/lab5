@@ -61,14 +61,27 @@ public class CollectionManager {
     }
 
     public CollectionResponse add(HumanBeing human) {
-        human.setId(nextId++);
         human.setCreationDate(LocalDateTime.now());
         long id = human.getId();
         if (id >= nextId) {
             nextId = id + 1;
         }
+        human.setId(nextId++);
         collection.add(human);
         return new CollectionResponse(Collections.singletonList(human),"Объект успешно добавлен");
+    }
+
+    public void addFromCsv(HumanBeing human){
+        long id = human.getId();
+        if (id <= 0){
+            id = nextId++;
+            human.setId(id);
+        }
+        else if(id >= nextId){
+            nextId = id + 1;
+        }
+        human.setCreationDate(LocalDateTime.now());
+        collection.add(human);
     }
 
     public HumanBeing findById(long id){

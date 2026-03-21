@@ -1,5 +1,7 @@
 package lab5;
 
+import lab5.common.dto.Request;
+import lab5.factory.RequestBuilder;
 import lab5.utils.*;
 import lab5.managers.*;
 
@@ -20,15 +22,16 @@ class Main{
 
         csvLoader.loadFromFile();
 
+        RequestBuilder requestBuilder = new RequestBuilder(ioManager);
+
         while (commandManager.isRunning()){
-            if(!ioManager.isScriptMode()){
-                System.out.print("> ");
+            Request request = requestBuilder.buildRequest();
+
+            if (request == null){
+                continue;
             }
 
-            String line = ioManager.readLine();
-            if(line == null) break;
-
-            commandManager.executeCommand(line);
+            commandManager.executeCommand(request);
         }
     }
 }
