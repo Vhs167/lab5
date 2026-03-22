@@ -22,9 +22,6 @@ public class Add extends AbstractCommand {
 
     @Override
     public CollectionResponse execute(Request request)   {
-        if(request.getArgs().length != 0){
-            throw new IllegalArgumentException("Команда 'add' требует HumanBeingRequest");
-        }
         HumanBeing human = HumanBeingFactory.create(request.getHumanBeingRequest());
         return collectionManager.add(human);
     }

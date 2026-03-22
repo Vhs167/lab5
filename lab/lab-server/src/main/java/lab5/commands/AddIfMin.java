@@ -23,11 +23,7 @@ public class AddIfMin extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if (request.getArgs().length > 0) {
-            throw new IllegalArgumentException("Команда не принимает аргументы");
-        }
         HumanBeing human = HumanBeingFactory.create(request.getHumanBeingRequest());
         return collectionManager.addIfMin(human);
-
     }
 }

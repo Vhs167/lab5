@@ -1,6 +1,7 @@
 package lab5.utils;
 
 import lab5.common.exceptions.EnvironmentVariableNotSetException;
+import lab5.common.utils.Validator;
 import lab5.managers.CollectionManager;
 import lab5.managers.IOManager;
 import lab5.common.models.*;
@@ -15,13 +16,9 @@ public class CsvLoader {
     private final CollectionManager collectionManager;
 
     public CsvLoader(CollectionManager collectionManager, IOManager ioManager) throws EnvironmentVariableNotSetException{
-    this.fileName = System.getenv("COLLECTION_FILE");
+    this.fileName = Validator.getCollectionFile();
     this.collectionManager =collectionManager;
     this.ioManager = ioManager;
-
-    if(fileName == null || fileName.isEmpty()) {
-        throw new EnvironmentVariableNotSetException("Не задана переменная окружения");
-        }
     }
 
 

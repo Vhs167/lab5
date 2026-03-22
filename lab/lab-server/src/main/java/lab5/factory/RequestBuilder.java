@@ -2,7 +2,9 @@ package lab5.factory;
 
 import lab5.common.dto.HumanBeingRequest;
 import lab5.common.dto.Request;
+import lab5.common.exceptions.InvalidCommandException;
 import lab5.common.exceptions.InvalidFieldException;
+import lab5.common.utils.Validator;
 import lab5.managers.IOManager;
 import lab5.readers.HumanBeingInputReader;
 
@@ -37,6 +39,13 @@ public class RequestBuilder {
         String commandName = parts[0];
         String[] args = new String[parts.length - 1];
         System.arraycopy(parts, 1, args, 0, args.length);
+        try {
+            Validator.validate(new Request(commandName, null, args));
+        } catch (InvalidCommandException e) {
+            ioManager.printError("Ошибка команды: " + e.getMessage());
+            ioManager.println("Попробуйте снова");
+            return null;
+        }
 
         HumanBeingRequest humanBeingRequest = null;
 

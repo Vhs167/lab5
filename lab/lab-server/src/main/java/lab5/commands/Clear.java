@@ -20,9 +20,6 @@ public class Clear extends AbstractCommand {
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length !=0){
-            throw new IllegalArgumentException("команда clear не принимает аргументов!");
-        }
         return collectionManager.clear();
     }
 }

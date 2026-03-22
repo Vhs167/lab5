@@ -24,9 +24,6 @@ public class Exit extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length != 0){
-            throw new IllegalArgumentException("exit не принимает аргументов");
-        }
         commandManager.stop();
         return new CollectionResponse(Collections.emptyList(),"Завершение программы");
     }

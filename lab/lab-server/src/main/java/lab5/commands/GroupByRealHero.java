@@ -22,12 +22,6 @@ public class GroupByRealHero extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length != 0){
-            throw new IllegalArgumentException("команда не принимает аргументов");
-        }
-        if(collectionManager.isEmpty()){
-            throw new IllegalArgumentException("коллекция пуста!");
-        }
         return new CollectionResponse(Collections.emptyList(),"Количество настоящих героев и не героев: " + collectionManager.countByRealHero());
     }
 }

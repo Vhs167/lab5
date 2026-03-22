@@ -1,6 +1,7 @@
 package lab5.managers;
 
 import lab5.common.dto.Request;
+import lab5.common.utils.Validator;
 import lab5.utils.CsvSaver;
 import lab5.commands.*;
 import lab5.common.dto.CollectionResponse;
@@ -72,6 +73,7 @@ public class CommandManager {
             return;
         }
         try {
+            Validator.validate(request);
             CollectionResponse response = command.execute(request);
 
             ioManager.println(response.getMessage());

@@ -153,7 +153,7 @@ public class CollectionManager {
 
     public CollectionResponse countByImpactSpeed(double impactSpeed){
         if(collection.isEmpty()){
-            return new CollectionResponse(Collections.emptyList(),"Колекция пуста!");
+            return new CollectionResponse(Collections.emptyList(),"Коллекция пуста!");
         }
         int count = 0;
         for(HumanBeing h : collection){

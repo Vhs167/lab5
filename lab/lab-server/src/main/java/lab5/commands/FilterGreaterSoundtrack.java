@@ -21,12 +21,7 @@ public class FilterGreaterSoundtrack extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-
-        if(request.getArgs().length == 0){
-            throw new IllegalArgumentException("Необходимо указать soundTrackName");
-        }
         String soundtrack = request.getArgs()[0];
-
         return collectionManager.filterGreaterThanSoundtrack(soundtrack);
     }
 }

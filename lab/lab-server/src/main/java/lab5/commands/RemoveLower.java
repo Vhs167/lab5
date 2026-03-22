@@ -2,6 +2,7 @@ package lab5.commands;
 
 import lab5.common.dto.CollectionResponse;
 import lab5.common.dto.Request;
+import lab5.common.utils.Validator;
 import lab5.managers.CollectionManager;
 
 
@@ -21,11 +22,7 @@ public class RemoveLower extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length == 0){
-            throw new IllegalArgumentException("не может быть пустым");
-        }
-        double impactSpeed = Double.parseDouble(request.getArgs()[0]);
-
+        double impactSpeed = Validator.validateDoubleArg(request.getArgs(), getName());
         return collectionManager.removeLower(impactSpeed);
     }
 }

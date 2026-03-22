@@ -24,14 +24,16 @@ class Main{
 
         RequestBuilder requestBuilder = new RequestBuilder(ioManager);
 
-        while (commandManager.isRunning()){
-            Request request = requestBuilder.buildRequest();
-
-            if (request == null){
-                continue;
-            }
-
+        while (commandManager.isRunning()) {
+            try{
+                Request request = requestBuilder.buildRequest();
+                if (request == null) {
+                    continue;
+                }
             commandManager.executeCommand(request);
+        }catch (Exception e){
+            ioManager.printError("Произошла ошибка: " + e.getMessage());
+            }
         }
     }
 }

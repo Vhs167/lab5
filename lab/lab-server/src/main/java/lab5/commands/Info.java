@@ -22,9 +22,6 @@ public class Info extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length !=0){
-            throw new IllegalArgumentException("команда info не принимает аргументов!");
-        }
         StringBuilder sb = new StringBuilder();
 
         sb.append("Тип коллекци: ");

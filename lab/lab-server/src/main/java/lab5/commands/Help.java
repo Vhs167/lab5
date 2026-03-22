@@ -23,9 +23,6 @@ public class Help extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length != 0){
-            throw new IllegalArgumentException("help не принимает аргументов!");
-        }
         StringBuilder sb = new StringBuilder();
         sb.append("Список доступных команд: \n");
 

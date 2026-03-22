@@ -2,6 +2,7 @@ package lab5.commands;
 
 import lab5.common.dto.CollectionResponse;
 import lab5.common.dto.Request;
+import lab5.common.utils.Validator;
 import lab5.factory.HumanBeingFactory;
 import lab5.managers.CollectionManager;
 import lab5.common.models.HumanBeing;
@@ -21,21 +22,13 @@ public class UpdateById extends AbstractCommand{
 
     @Override
     public CollectionResponse execute(Request request) {
-        if(request.getArgs().length != 1){
-            throw new IllegalArgumentException("Неверное количество аргументов");
-        }
-        long id;
-             id = Long.parseLong(request.getArgs()[0]);
-            if(id <= 0) {
-                throw new IllegalArgumentException("id должен быть больше 0");
-            }
+        long id = Validator.validateLongArg(request.getArgs(), getName());
+        Validator.validateId(id);
+
         HumanBeing oldHuman = collectionManager.findById(id);
+        Validator.validateExists(oldHuman);
 
-        if (oldHuman == null){
-            throw new IllegalStateException("Элемент с таким id не найден");
-        }
-            HumanBeing newHuman = HumanBeingFactory.create(request.getHumanBeingRequest());
-
-            return collectionManager.updateById(id, newHuman);
+        HumanBeing newHuman = HumanBeingFactory.create(request.getHumanBeingRequest());
+        return collectionManager.updateById(id, newHuman);
     }
 }
